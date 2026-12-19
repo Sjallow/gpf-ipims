@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -17,16 +18,51 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Roles assigned to this user.
+     */
+    public function roles(): BelongsToMany
+    {
+        return $this->belongsToMany(Role::class)
+            ->withPivot(['assigned_by', 'assigned_at']);
+    }
+public function createdDepartments(): HasMany
+{
+    return $this->hasMany(Department::class, 'created_by');
+}
+
+public function updatedDepartments(): HasMany
+{
+    return $this->hasMany(Department::class, 'updated_by');
+}
+
+    /**
+     * Check whether the user has a particular role.
+     */
+    public function hasRole(string $slug): bool
+    {
+        return $this->roles()
+            ->where('roles.slug', $slug)
+            ->exists();
+    }
+
+    /**
+     * Check whether the user has a particular permission.
+     */
+    public function hasPermission(string $slug): bool
+    {
+        return $this->roles()
+            ->whereHas('permissions', function ($query) use ($slug) {
+                $query->where('permissions.slug', $slug);
+            })
+            ->exists();
     }
 }
