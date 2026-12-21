@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DepartmentController;
 use App\Http\Controllers\Admin\RegionController;
 use App\Http\Controllers\Admin\DivisionController;
 use App\Http\Controllers\Admin\PoliceStationController;
+use App\Http\Controllers\Admin\PolicePostController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -140,4 +141,41 @@ Route::patch('/police-stations/{policeStation}/status', [PoliceStationController
 Route::delete('/police-stations/{policeStation}', [PoliceStationController::class, 'destroy'])
     ->middleware('permission:stations.delete')
     ->name('police-stations.destroy');
+// Police Posts Management
+
+Route::middleware('permission:police_posts.view')->group(function () {
+    Route::get('/police-posts', [PolicePostController::class, 'index'])
+        ->name('police-posts.index');
+});
+
+Route::middleware('permission:police_posts.create')->group(function () {
+    Route::get('/police-posts/create', [PolicePostController::class, 'create'])
+        ->name('police-posts.create');
+
+    Route::post('/police-posts', [PolicePostController::class, 'store'])
+        ->name('police-posts.store');
+});
+
+Route::middleware('permission:police_posts.view')->group(function () {
+    Route::get('/police-posts/{policePost}', [PolicePostController::class, 'show'])
+        ->name('police-posts.show');
+});
+// Police Posts Update Management
+Route::middleware('permission:police_posts.update')->group(function () {
+    Route::get('/police-posts/{policePost}/edit', [PolicePostController::class, 'edit'])
+        ->name('police-posts.edit');
+
+    Route::put('/police-posts/{policePost}', [PolicePostController::class, 'update'])
+        ->name('police-posts.update');
+
+    Route::patch('/police-posts/{policePost}/status', [PolicePostController::class, 'toggleStatus'])
+        ->name('police-posts.status');
+});
+
+// Police Posts Deletion
+Route::delete('/police-posts/{policePost}', [PolicePostController::class, 'destroy'])
+    ->middleware('permission:police_posts.delete')
+    ->name('police-posts.destroy');
+
+// Close the main admin route group
 });

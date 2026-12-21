@@ -105,6 +105,15 @@
         <span>⌂</span> Police Stations
     </a>
 @endif
+
+@if (auth()->user()->hasPermission('police_posts.view'))
+    <a href="{{ route('admin.police-posts.index') }}"
+       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition hover:bg-white/10 hover:text-white
+       {{ request()->routeIs('admin.police-posts.*') ? 'bg-[#C49A45] font-semibold text-[#10243A]' : 'text-slate-300' }}">
+        <span>⌂</span> Police Posts
+    </a>
+@endif
+
             @if (auth()->user()->hasPermission('users.view'))
                 <a href="#"
                    class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10 hover:text-white">

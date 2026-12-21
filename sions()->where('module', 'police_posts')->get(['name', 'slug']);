@@ -1,0 +1,36 @@
+[90m= [39m[34;4mIlluminate\Database\Eloquent\Collection[39;24m {#8836
+    [34mall[39m: [
+      [34;4mApp\Models\Permission[39;24m {#7540
+        [34mname[39m: [32m"[39m[32mView Police Posts[39m[32m"[39m,
+        [34mslug[39m: [32m"[39m[32mpolice_posts.view[39m[32m"[39m,
+        [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8830
+          [34mrole_id[39m: [35m1[39m,
+          [34mpermission_id[39m: [35m40[39m,
+        },
+      },
+      [34;4mApp\Models\Permission[39;24m {#7541
+        [34mname[39m: [32m"[39m[32mCreate Police Posts[39m[32m"[39m,
+        [34mslug[39m: [32m"[39m[32mpolice_posts.create[39m[32m"[39m,
+        [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#7539
+          [34mrole_id[39m: [35m1[39m,
+          [34mpermission_id[39m: [35m41[39m,
+        },
+      },
+      [34;4mApp\Models\Permission[39;24m {#8798
+        [34mname[39m: [32m"[39m[32mUpdate Police Posts[39m[32m"[39m,
+        [34mslug[39m: [32m"[39m[32mpolice_posts.update[39m[32m"[39m,
+        [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8838
+          [34mrole_id[39m: [35m1[39m,
+          [34mpermission_id[39m: [35m42[39m,
+        },
+      },
+      [34;4mApp\Models\Permission[39;24m {#8801
+        [34mname[39m: [32m"[39m[32mDelete Police Posts[39m[32m"[39m,
+        [34mslug[39m: [32m"[39m[32mpolice_posts.delete[39m[32m"[39m,
+        [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8837
+          [34mrole_id[39m: [35m1[39m,
+          [34mpermission_id[39m: [35m43[39m,
+        },
+      },
+    ],
+  }

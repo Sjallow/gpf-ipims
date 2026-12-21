@@ -1,5 +1,6 @@
 @extends('layouts.app')
 
+@section('title', 'Police Stations Management')
 @section('breadcrumb', 'Police Stations')
 @section('page-title', 'Police Stations Management')
 @section('page-description', 'Manage police stations across administrative divisions.')
@@ -8,161 +9,186 @@
 
 <div class="space-y-6">
 
-    {{-- Header actions --}}
-    <div class="flex flex-wrap items-center justify-between gap-4">
-        <div>
-            <p class="text-sm text-slate-500">
-                Total registered stations:
-                <span class="font-semibold text-slate-800">{{ $stations->total() }}</span>
-            </p>
-        </div>
-
-        @if (auth()->user()->hasPermission('stations.create'))
-            <a href="{{ route('admin.police-stations.create') }}"
-               class="rounded-lg bg-[#10243A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1b3857]">
-                + Register Police Station
-            </a>
-        @endif
+{{-- Header --}}
+<div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+    <div>
+        <h2 class="text-lg font-bold text-[#10243A]">
+            Registered Police Stations
+        </h2>
+        <p class="mt-1 text-sm text-slate-500">
+            Total registered stations:
+            <span class="font-semibold text-slate-800">{{ $stations->total() }}</span>
+        </p>
     </div>
 
-    {{-- Success and error messages --}}
-    @if (session('success'))
-        <div class="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
-            {{ session('success') }}
-        </div>
+    @if (auth()->user()->hasPermission('stations.create'))
+        <a href="{{ route('admin.police-stations.create') }}"
+           class="inline-flex items-center justify-center rounded-lg bg-[#10243A] px-5 py-3 text-sm font-semibold text-white shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-[#1b3857] hover:shadow-lg">
+            + Register Police Station
+        </a>
     @endif
+</div>
 
-    @if (session('error'))
-        <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            {{ session('error') }}
-        </div>
-    @endif
+{{-- Messages --}}
+@if (session('success'))
+    <div class="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+        {{ session('success') }}
+    </div>
+@endif
 
-    {{-- Stations table --}}
-    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+@if (session('error'))
+    <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        {{ session('error') }}
+    </div>
+@endif
 
-        <div class="overflow-x-auto">
-            <table class="w-full min-w-[1050px] text-left text-sm">
+{{-- Table --}}
+<div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
 
-                <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
-                    <tr>
-                        <th class="px-5 py-4">#</th>
-                        <th class="px-5 py-4">Station</th>
-                        <th class="px-5 py-4">Code</th>
-                        <th class="px-5 py-4">Region</th>
-                        <th class="px-5 py-4">Division</th>
-                        <th class="px-5 py-4">Telephone</th>
-                        <th class="px-5 py-4">Status</th>
-                        <th class="px-5 py-4 text-right">Actions</th>
-                    </tr>
-                </thead>
+    <div class="overflow-x-auto">
 
-                <tbody class="divide-y divide-slate-100">
+        <table class="w-full min-w-[1000px] text-left text-sm">
 
-                    @forelse ($stations as $station)
-                        <tr class="transition hover:bg-slate-50">
+            <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                <tr>
+                    <th class="px-5 py-4">#</th>
+                    <th class="px-5 py-4">Station</th>
+                    <th class="px-5 py-4">Code</th>
+                    <th class="px-5 py-4">Region</th>
+                    <th class="px-5 py-4">Division</th>
+                    <th class="px-5 py-4">Telephone</th>
+                    <th class="px-5 py-4">Status</th>
+                    <th class="w-[220px] min-w-[220px] px-4 py-4 text-center">Actions</th>
+                </tr>
+            </thead>
 
-                            <td class="px-5 py-4 text-slate-500">
-                                {{ $stations->firstItem() + $loop->index }}
-                            </td>
+            <tbody class="divide-y divide-slate-100">
 
-                            <td class="px-5 py-4 font-semibold text-slate-800">
-                                {{ $station->name }}
-                            </td>
+                @forelse ($stations as $station)
 
-                            <td class="px-5 py-4 text-slate-600">
-                                {{ $station->code }}
-                            </td>
+                    <tr class="transition duration-150 hover:bg-slate-50">
 
-                            <td class="px-5 py-4 text-slate-600">
-                                {{ $station->division->region->name }}
-                            </td>
+                        <td class="px-5 py-5 text-slate-500">
+                            {{ $stations->firstItem() + $loop->index }}
+                        </td>
 
-                            <td class="px-5 py-4 text-slate-600">
-                                {{ $station->division->name }}
-                            </td>
+                        <td class="px-5 py-5 font-semibold text-slate-800">
+                            {{ $station->name }}
+                        </td>
 
-                            <td class="px-5 py-4 text-slate-600">
-                                {{ $station->telephone ?? '—' }}
-                            </td>
+                        <td class="px-5 py-5 font-mono text-xs text-slate-600">
+                            {{ $station->code }}
+                        </td>
 
-                            <td class="px-5 py-4">
-                                @if ($station->status === 'active')
-                                    <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
-                                        Active
-                                    </span>
-                                @else
-                                    <span class="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
-                                        Inactive
-                                    </span>
+                        <td class="px-5 py-5 text-slate-600">
+                            {{ $station->division->region->name ?? '—' }}
+                        </td>
+
+                        <td class="px-5 py-5 text-slate-600">
+                            {{ $station->division->name ?? '—' }}
+                        </td>
+
+                        <td class="px-5 py-5 text-slate-600">
+                            {{ $station->telephone ?? '—' }}
+                        </td>
+
+                        <td class="px-5 py-5">
+                            @if ($station->status === 'active')
+                                <span class="inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                                    Active
+                                </span>
+                            @else
+                                <span class="inline-flex rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
+                                    Inactive
+                                </span>
+                            @endif
+                        </td>
+
+                        {{-- Actions --}}
+                        <td class="px-5 py-5">
+
+                            <div class="grid w-full grid-cols-2 gap-2">
+
+                                @if (auth()->user()->hasPermission('stations.view'))
+                                    <a href="{{ route('admin.police-stations.show', $station) }}"
+                                       class="inline-flex w-full items-center justify-center rounded-lg border border-blue-700 bg-blue-600 px-3 py-2.5 text-xs font-bold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md">
+                                        View
+                                    </a>
                                 @endif
-                            </td>
 
-                            <td class="px-5 py-4">
-                                <div class="flex flex-wrap justify-end gap-2">
+                                @if (auth()->user()->hasPermission('stations.update'))
+                                    <a href="{{ route('admin.police-stations.edit', $station) }}"
+                                       class="inline-flex w-full items-center justify-center rounded-lg border border-amber-500 bg-amber-400 px-3 py-2.5 text-xs font-bold text-amber-950 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-amber-500 hover:shadow-md">
+                                        Edit
+                                    </a>
 
-                                    @if (auth()->user()->hasPermission('stations.view'))
-                                        <a href="{{ route('admin.police-stations.show', $station) }}"
-                                           class="rounded-md bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-100">
-                                            View
-                                        </a>
-                                    @endif
+                                    <form method="POST"
+                                          action="{{ route('admin.police-stations.status', $station) }}"
+                                          onsubmit="return confirm('Are you sure you want to {{ $station->status === 'active' ? 'deactivate' : 'activate' }} this station?')">
+                                        @csrf
+                                        @method('PATCH')
 
-                                    @if (auth()->user()->hasPermission('stations.update'))
-                                        <a href="{{ route('admin.police-stations.edit', $station) }}"
-                                           class="rounded-md bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-700 hover:bg-amber-100">
-                                            Edit
-                                        </a>
+                                        <button type="submit"
+                                                class="inline-flex w-full items-center justify-center rounded-lg border px-3 py-2.5 text-xs font-bold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md
+                                                {{ $station->status === 'active'
+                                                    ? 'border-red-700 bg-red-600 hover:bg-red-700'
+                                                    : 'border-green-700 bg-green-600 hover:bg-green-700' }}">
+                                            {{ $station->status === 'active' ? 'Deactivate' : 'Activate' }}
+                                        </button>
+                                    </form>
+                                @endif
 
-                                        <form method="POST"
-                                              action="{{ route('admin.police-stations.status', $station) }}"
-                                              onsubmit="return confirm('Are you sure you want to change this station status?')">
-                                            @csrf
-                                            @method('PATCH')
+                                @if (auth()->user()->hasPermission('stations.delete'))
+                                    <form method="POST"
+                                          action="{{ route('admin.police-stations.destroy', $station) }}"
+                                          onsubmit="return confirm('WARNING: Permanently delete this police station? This action cannot be undone.')">
+                                        @csrf
+                                        @method('DELETE')
 
-                                            <button type="submit"
-                                                    class="rounded-md bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200">
-                                                {{ $station->status === 'active' ? 'Deactivate' : 'Activate' }}
-                                            </button>
-                                        </form>
-                                    @endif
+                                        <button type="submit"
+                                                class="inline-flex w-full items-center justify-center rounded-lg border border-red-800 bg-red-700 px-3 py-2.5 text-xs font-bold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-red-800 hover:shadow-md">
+                                            Delete
+                                        </button>
+                                    </form>
+                                @endif
 
-                                    @if (auth()->user()->hasPermission('stations.delete'))
-                                        <form method="POST"
-                                              action="{{ route('admin.police-stations.destroy', $station) }}"
-                                              onsubmit="return confirm('WARNING: Permanently delete this police station? This action cannot be undone.')">
-                                            @csrf
-                                            @method('DELETE')
+                            </div>
 
-                                            <button type="submit"
-                                                    class="rounded-md bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-100">
-                                                Delete
-                                            </button>
-                                        </form>
-                                    @endif
+                        </td>
 
-                                </div>
-                            </td>
+                    </tr>
 
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="8" class="px-5 py-12 text-center text-slate-500">
-                                No police stations have been registered yet.
-                            </td>
-                        </tr>
-                    @endforelse
+                @empty
 
-                </tbody>
+                    <tr>
+                        <td colspan="8" class="px-5 py-16 text-center">
 
-            </table>
-        </div>
+                            <div class="text-4xl text-slate-300">▤</div>
 
-        <div class="border-t border-slate-200 px-5 py-4">
-            {{ $stations->links() }}
-        </div>
+                            <h3 class="mt-3 font-semibold text-slate-700">
+                                No Police Stations Registered
+                            </h3>
+
+                            <p class="mt-1 text-sm text-slate-500">
+                                Registered police stations will appear here.
+                            </p>
+
+                        </td>
+                    </tr>
+
+                @endforelse
+
+            </tbody>
+
+        </table>
 
     </div>
+
+    <div class="border-t border-slate-200 px-5 py-4">
+        {{ $stations->links() }}
+    </div>
+
+</div>
 
 </div>
 
