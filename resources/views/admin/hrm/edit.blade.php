@@ -5,10 +5,18 @@
 @section('page-description', 'Update personnel, rank, regiment and departmental information.')
 
 @section('content')
-    <form method="POST" action="{{ route('admin.hrm.update', $personnelProfile) }}" class="theme-card max-w-3xl rounded-2xl p-6">
+    <form method="POST" action="{{ route('admin.hrm.update', $personnelProfile) }}" enctype="multipart/form-data" class="theme-card max-w-3xl rounded-2xl p-6">
         @csrf
         @method('PUT')
         <div class="grid gap-5 md:grid-cols-2">
+            <div class="md:col-span-2">
+                @if ($personnelProfile->profile_picture)
+                    <img src="{{ Storage::disk('public')->url($personnelProfile->profile_picture) }}" alt="Current profile picture" class="mb-3 h-16 w-16 rounded-full object-cover">
+                @endif
+                <label class="mb-2 block text-sm font-semibold">Profile picture</label>
+                <input type="file" name="profile_picture" accept="image/jpeg,image/png,image/webp" class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                <p class="mt-1 text-xs text-slate-500">Choose or snap a JPG, JPEG, PNG or WebP picture (maximum 5 MB).</p>
+            </div>
             <div>
                 <label class="mb-2 block text-sm font-semibold">System user</label>
                 <select name="user_id" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm">
@@ -52,6 +60,11 @@
                         <option @selected(old('rank', $personnelProfile->rank) === $rank['name'])>{{ $rank['name'] }}</option>
                     @endforeach
                 </select>
+            </div>
+            <div>
+                <label class="mb-2 block text-sm font-semibold">Last promotion date</label>
+                <input type="date" name="promotion_date" value="{{ old('promotion_date', $personnelProfile->promotion_date?->format('Y-m-d')) }}" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm">
+                <p class="mt-1 text-xs text-slate-500">Next promotion due date is calculated three years later.</p>
             </div>
             <div>
                 <label class="mb-2 block text-sm font-semibold">Regiment</label>

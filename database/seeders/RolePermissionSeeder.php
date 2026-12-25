@@ -248,7 +248,6 @@ class RolePermissionSeeder extends Seeder
             ],
 
             'hrm_officer' => [
-                'dashboard.view',
                 'hrm.view',
                 'hrm.create',
                 'hrm.update',

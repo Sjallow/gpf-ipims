@@ -45,6 +45,16 @@
 
         <!-- Navigation -->
         <nav class="flex-1 space-y-2 overflow-y-auto px-4 py-6">
+            @if (auth()->user()->hasRole('hrm_officer'))
+                <p class="mb-3 px-3 text-xs font-semibold uppercase tracking-widest text-slate-400">HRM</p>
+                @if (auth()->user()->hasPermission('hrm.view'))
+                    <a href="{{ route('admin.hrm.index') }}"
+                       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition hover:bg-white/10 hover:text-white
+                       {{ request()->routeIs('admin.hrm.*') ? 'bg-[#C49A45] font-semibold text-[#10243A]' : 'text-slate-300' }}">
+                        <span>♙</span> Personnel Records
+                    </a>
+                @endif
+            @else
 
             <p class="mb-3 px-3 text-xs font-semibold uppercase tracking-widest text-slate-400">
                 Main Menu
@@ -220,6 +230,7 @@
                    class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/10 hover:text-white">
                     <span>◷</span> Audit Logs
                 </a>
+            @endif
             @endif
 
         </nav>

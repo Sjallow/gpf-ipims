@@ -29,6 +29,8 @@ Route::middleware(['auth', 'permission:dashboard.view'])->group(function () {
 */
 
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/my-profile', [HRMController::class, 'selfProfile'])
+        ->name('hrm.self');
     Route::get('/hrm', [HRMController::class, 'index'])
         ->middleware('permission:hrm.view')
         ->name('hrm.index');
@@ -59,6 +61,26 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::delete('/hrm/{personnelProfile}/documents/{document}', [HRMController::class, 'destroyDocument'])
         ->middleware('permission:hrm.documents.delete')
         ->name('hrm.documents.destroy');
+    Route::post('/hrm/{personnelProfile}/profile-picture', [HRMController::class, 'updateProfilePicture'])
+        ->name('hrm.profile-picture.update');
+    Route::post('/hrm/{personnelProfile}/promotions', [HRMController::class, 'storePromotion'])
+        ->middleware('permission:hrm.update')
+        ->name('hrm.promotions.store');
+    Route::patch('/hrm/promotions/{promotion}/complete', [HRMController::class, 'completePromotion'])
+        ->middleware('permission:hrm.update')
+        ->name('hrm.promotions.complete');
+    Route::patch('/hrm/promotions/{promotion}/cancel', [HRMController::class, 'cancelPromotion'])
+        ->middleware('permission:hrm.update')
+        ->name('hrm.promotions.cancel');
+    Route::post('/hrm/{personnelProfile}/postings', [HRMController::class, 'storePosting'])
+        ->middleware('permission:hrm.update')
+        ->name('hrm.postings.store');
+    Route::patch('/hrm/postings/{posting}/complete', [HRMController::class, 'completePosting'])
+        ->middleware('permission:hrm.update')
+        ->name('hrm.postings.complete');
+    Route::patch('/hrm/postings/{posting}/cancel', [HRMController::class, 'cancelPosting'])
+        ->middleware('permission:hrm.update')
+        ->name('hrm.postings.cancel');
 
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::post('/users', [UserController::class, 'store'])->name('users.store');

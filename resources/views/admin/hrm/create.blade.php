@@ -8,6 +8,11 @@
     <form method="POST" action="{{ route('admin.hrm.store') }}" enctype="multipart/form-data" class="theme-card max-w-3xl rounded-2xl p-6">
         @csrf
         <div class="grid gap-5 md:grid-cols-2">
+            <div class="md:col-span-2">
+                <label class="mb-2 block text-sm font-semibold">Profile picture</label>
+                <input type="file" name="profile_picture" accept="image/jpeg,image/png,image/webp" class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                <p class="mt-1 text-xs text-slate-500">Choose or snap a JPG, JPEG, PNG or WebP picture (maximum 5 MB).</p>
+            </div>
             <div>
                 <label class="mb-2 block text-sm font-semibold">System user</label>
                 <select name="user_id" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm">
@@ -52,6 +57,11 @@
                         <option @selected(old('rank') === $rank['name'])>{{ $rank['name'] }}</option>
                     @endforeach
                 </select>
+            </div>
+            <div>
+                <label class="mb-2 block text-sm font-semibold">Last promotion date</label>
+                <input type="date" name="promotion_date" value="{{ old('promotion_date') }}" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm">
+                <p class="mt-1 text-xs text-slate-500">Next promotion due date is calculated three years later.</p>
             </div>
             <div>
                 <label class="mb-2 block text-sm font-semibold">Regiment</label>
