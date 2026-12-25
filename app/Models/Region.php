@@ -16,10 +16,16 @@ class Region extends Model
         'created_by',
         'updated_by',
     ];
-public function divisions(): HasMany
-{
-    return $this->hasMany(Division::class);
-}
+
+    public function divisions(): HasMany
+    {
+        return $this->hasMany(Division::class);
+    }
+
+    public function cases(): HasMany
+    {
+        return $this->hasMany(PoliceCase::class, 'region_id');
+    }
 
     public function creator(): BelongsTo
     {

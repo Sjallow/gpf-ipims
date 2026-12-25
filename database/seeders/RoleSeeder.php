@@ -21,6 +21,16 @@ class RoleSeeder extends Seeder
                 'description' => 'Authorized system administration.',
             ],
             [
+                'name' => 'HRM Manager',
+                'slug' => 'hrm_manager',
+                'description' => 'Manages personnel records and HRM documents.',
+            ],
+            [
+                'name' => 'HRM Officer',
+                'slug' => 'hrm_officer',
+                'description' => 'Maintains assigned personnel records and documents.',
+            ],
+            [
                 'name' => 'Headquarters Command',
                 'slug' => 'hq_command',
                 'description' => 'Headquarters management and oversight.',
@@ -41,6 +51,21 @@ class RoleSeeder extends Seeder
                 'description' => 'Authorized criminal investigation activities.',
             ],
             [
+                'name' => 'CID Officer',
+                'slug' => 'cid_officer',
+                'description' => 'Registers CID cases and records statements within assigned cases.',
+            ],
+            [
+                'name' => 'CID Senior Officer',
+                'slug' => 'cid_senior_officer',
+                'description' => 'Reviews CID cases and statements and forwards cases for Commissioner recommendation.',
+            ],
+            [
+                'name' => 'Commissioner',
+                'slug' => 'commissioner',
+                'description' => 'Provides final recommendations on cases forwarded for review.',
+            ],
+            [
                 'name' => 'Police Officer',
                 'slug' => 'officer',
                 'description' => 'Authorized general operational activities.',
@@ -49,6 +74,41 @@ class RoleSeeder extends Seeder
                 'name' => 'Reports Analyst',
                 'slug' => 'reports_analyst',
                 'description' => 'Authorized reporting and analytics.',
+            ],
+            [
+                'name' => 'Charge Office Officer',
+                'slug' => 'charge_office_officer',
+                'description' => 'Registers and maintains charge office occurrence records.',
+            ],
+            [
+                'name' => 'Traffic Officer',
+                'slug' => 'traffic_officer',
+                'description' => 'Maintains assigned traffic management records.',
+            ],
+            [
+                'name' => 'Evidence Officer',
+                'slug' => 'evidence_officer',
+                'description' => 'Registers and manages digital evidence.',
+            ],
+            [
+                'name' => 'Operations Officer',
+                'slug' => 'operations_officer',
+                'description' => 'Maintains assigned operational records.',
+            ],
+            [
+                'name' => 'PIU Commander',
+                'slug' => 'piu_commander',
+                'description' => 'Commands the Police Intervention Unit headquarters and units.',
+            ],
+            [
+                'name' => 'PIU Clerk',
+                'slug' => 'piu_clerk',
+                'description' => 'Maintains PIU headquarters clerk office records.',
+            ],
+            [
+                'name' => 'PIU Officer',
+                'slug' => 'piu_officer',
+                'description' => 'Operates within assigned Police Intervention Unit areas.',
             ],
         ];
 

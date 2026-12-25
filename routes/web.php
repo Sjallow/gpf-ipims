@@ -1,20 +1,25 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\DepartmentController;
-use App\Http\Controllers\Admin\RegionController;
 use App\Http\Controllers\Admin\DivisionController;
-use App\Http\Controllers\Admin\PoliceStationController;
+use App\Http\Controllers\Admin\HRMController;
 use App\Http\Controllers\Admin\PolicePostController;
+use App\Http\Controllers\Admin\PoliceStationController;
+use App\Http\Controllers\Admin\RegionController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\ChargeOfficeController;
+use App\Http\Controllers\CIDController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PIUController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return redirect()->route('login');
 });
 
-Route::middleware(['auth', 'permission:reports.view'])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+Route::middleware(['auth', 'permission:dashboard.view'])->group(function () {
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
 });
 
 /*
@@ -24,6 +29,44 @@ Route::middleware(['auth', 'permission:reports.view'])->group(function () {
 */
 
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/hrm', [HRMController::class, 'index'])
+        ->middleware('permission:hrm.view')
+        ->name('hrm.index');
+    Route::get('/hrm/create', [HRMController::class, 'create'])
+        ->middleware('permission:hrm.create')
+        ->name('hrm.create');
+    Route::post('/hrm', [HRMController::class, 'store'])
+        ->middleware('permission:hrm.create')
+        ->name('hrm.store');
+    Route::get('/hrm/{personnelProfile}', [HRMController::class, 'show'])
+        ->middleware('permission:hrm.view')
+        ->name('hrm.show');
+    Route::get('/hrm/{personnelProfile}/edit', [HRMController::class, 'edit'])
+        ->middleware('permission:hrm.update')
+        ->name('hrm.edit');
+    Route::put('/hrm/{personnelProfile}', [HRMController::class, 'update'])
+        ->middleware('permission:hrm.update')
+        ->name('hrm.update');
+    Route::delete('/hrm/{personnelProfile}', [HRMController::class, 'destroy'])
+        ->middleware('permission:hrm.delete')
+        ->name('hrm.destroy');
+    Route::post('/hrm/{personnelProfile}/documents', [HRMController::class, 'storeDocument'])
+        ->middleware('permission:hrm.documents.upload')
+        ->name('hrm.documents.store');
+    Route::get('/hrm/{personnelProfile}/documents/{document}/download', [HRMController::class, 'downloadDocument'])
+        ->middleware('permission:hrm.documents.view')
+        ->name('hrm.documents.download');
+    Route::delete('/hrm/{personnelProfile}/documents/{document}', [HRMController::class, 'destroyDocument'])
+        ->middleware('permission:hrm.documents.delete')
+        ->name('hrm.documents.destroy');
+
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    Route::post('/users', [UserController::class, 'store'])->name('users.store');
+    Route::put('/users/{user}/roles', [UserController::class, 'updateRoles'])->name('users.roles.update');
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+    Route::get('/audit-logs', [AuditLogController::class, 'index'])
+        ->middleware('permission:audit_logs.view')
+        ->name('audit-logs.index');
 
     // Region Management
     Route::get('/regions', [RegionController::class, 'index'])
@@ -80,102 +123,137 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::patch('/departments/{department}/status', [DepartmentController::class, 'toggleStatus'])
         ->middleware('permission:departments.update')
         ->name('departments.status');
-// Division Management
-Route::get('/divisions', [DivisionController::class, 'index'])
-    ->middleware('permission:divisions.view')
-    ->name('divisions.index');
+    // Division Management
+    Route::get('/divisions', [DivisionController::class, 'index'])
+        ->middleware('permission:divisions.view')
+        ->name('divisions.index');
 
-Route::get('/divisions/create', [DivisionController::class, 'create'])
-    ->middleware('permission:divisions.create')
-    ->name('divisions.create');
+    Route::get('/divisions/create', [DivisionController::class, 'create'])
+        ->middleware('permission:divisions.create')
+        ->name('divisions.create');
 
-Route::post('/divisions', [DivisionController::class, 'store'])
-    ->middleware('permission:divisions.create')
-    ->name('divisions.store');
+    Route::post('/divisions', [DivisionController::class, 'store'])
+        ->middleware('permission:divisions.create')
+        ->name('divisions.store');
 
-Route::get('/divisions/{division}', [DivisionController::class, 'show'])
-    ->middleware('permission:divisions.view')
-    ->name('divisions.show');
+    Route::get('/divisions/{division}', [DivisionController::class, 'show'])
+        ->middleware('permission:divisions.view')
+        ->name('divisions.show');
 
-Route::get('/divisions/{division}/edit', [DivisionController::class, 'edit'])
-    ->middleware('permission:divisions.update')
-    ->name('divisions.edit');
+    Route::get('/divisions/{division}/edit', [DivisionController::class, 'edit'])
+        ->middleware('permission:divisions.update')
+        ->name('divisions.edit');
 
-Route::put('/divisions/{division}', [DivisionController::class, 'update'])
-    ->middleware('permission:divisions.update')
-    ->name('divisions.update');
+    Route::put('/divisions/{division}', [DivisionController::class, 'update'])
+        ->middleware('permission:divisions.update')
+        ->name('divisions.update');
 
-Route::patch('/divisions/{division}/status', [DivisionController::class, 'toggleStatus'])
-    ->middleware('permission:divisions.update')
-    ->name('divisions.status');
+    Route::patch('/divisions/{division}/status', [DivisionController::class, 'toggleStatus'])
+        ->middleware('permission:divisions.update')
+        ->name('divisions.status');
 
-// Police Stations Management
-Route::get('/police-stations', [PoliceStationController::class, 'index'])
-    ->middleware('permission:stations.view')
-    ->name('police-stations.index');
+    // Police Stations Management
+    Route::get('/police-stations', [PoliceStationController::class, 'index'])
+        ->middleware('permission:stations.view')
+        ->name('police-stations.index');
 
-Route::get('/police-stations/create', [PoliceStationController::class, 'create'])
-    ->middleware('permission:stations.create')
-    ->name('police-stations.create');
+    Route::get('/police-stations/create', [PoliceStationController::class, 'create'])
+        ->middleware('permission:stations.create')
+        ->name('police-stations.create');
 
-Route::post('/police-stations', [PoliceStationController::class, 'store'])
-    ->middleware('permission:stations.create')
-    ->name('police-stations.store');
+    Route::post('/police-stations', [PoliceStationController::class, 'store'])
+        ->middleware('permission:stations.create')
+        ->name('police-stations.store');
 
-Route::get('/police-stations/{policeStation}', [PoliceStationController::class, 'show'])
-    ->middleware('permission:stations.view')
-    ->name('police-stations.show');
+    Route::get('/police-stations/{policeStation}', [PoliceStationController::class, 'show'])
+        ->middleware('permission:stations.view')
+        ->name('police-stations.show');
 
-Route::get('/police-stations/{policeStation}/edit', [PoliceStationController::class, 'edit'])
-    ->middleware('permission:stations.update')
-    ->name('police-stations.edit');
+    Route::get('/police-stations/{policeStation}/edit', [PoliceStationController::class, 'edit'])
+        ->middleware('permission:stations.update')
+        ->name('police-stations.edit');
 
-Route::put('/police-stations/{policeStation}', [PoliceStationController::class, 'update'])
-    ->middleware('permission:stations.update')
-    ->name('police-stations.update');
+    Route::put('/police-stations/{policeStation}', [PoliceStationController::class, 'update'])
+        ->middleware('permission:stations.update')
+        ->name('police-stations.update');
 
-Route::patch('/police-stations/{policeStation}/status', [PoliceStationController::class, 'toggleStatus'])
-    ->middleware('permission:stations.update')
-    ->name('police-stations.status');
+    Route::patch('/police-stations/{policeStation}/status', [PoliceStationController::class, 'toggleStatus'])
+        ->middleware('permission:stations.update')
+        ->name('police-stations.status');
 
-Route::delete('/police-stations/{policeStation}', [PoliceStationController::class, 'destroy'])
-    ->middleware('permission:stations.delete')
-    ->name('police-stations.destroy');
-// Police Posts Management
+    Route::delete('/police-stations/{policeStation}', [PoliceStationController::class, 'destroy'])
+        ->middleware('permission:stations.delete')
+        ->name('police-stations.destroy');
 
-Route::middleware('permission:police_posts.view')->group(function () {
-    Route::get('/police-posts', [PolicePostController::class, 'index'])
-        ->name('police-posts.index');
+    Route::get('/charge-office', [ChargeOfficeController::class, 'index'])
+        ->middleware('permission:charge_office.view')
+        ->name('charge-office.index');
+    // Police Posts Management
+
+    Route::middleware('permission:police_posts.view')->group(function () {
+        Route::get('/police-posts', [PolicePostController::class, 'index'])
+            ->name('police-posts.index');
+    });
+
+    Route::middleware('permission:police_posts.create')->group(function () {
+        Route::get('/police-posts/create', [PolicePostController::class, 'create'])
+            ->name('police-posts.create');
+
+        Route::post('/police-posts', [PolicePostController::class, 'store'])
+            ->name('police-posts.store');
+    });
+
+    Route::middleware('permission:police_posts.view')->group(function () {
+        Route::get('/police-posts/{policePost}', [PolicePostController::class, 'show'])
+            ->name('police-posts.show');
+    });
+    // Police Posts Update Management
+    Route::middleware('permission:police_posts.update')->group(function () {
+        Route::get('/police-posts/{policePost}/edit', [PolicePostController::class, 'edit'])
+            ->name('police-posts.edit');
+
+        Route::put('/police-posts/{policePost}', [PolicePostController::class, 'update'])
+            ->name('police-posts.update');
+
+        Route::patch('/police-posts/{policePost}/status', [PolicePostController::class, 'toggleStatus'])
+            ->name('police-posts.status');
+    });
+
+    // Police Posts Deletion
+    Route::delete('/police-posts/{policePost}', [PolicePostController::class, 'destroy'])
+        ->middleware('permission:police_posts.delete')
+        ->name('police-posts.destroy');
+
+    // Close the main admin route group
 });
 
-Route::middleware('permission:police_posts.create')->group(function () {
-    Route::get('/police-posts/create', [PolicePostController::class, 'create'])
-        ->name('police-posts.create');
+Route::middleware(['auth', 'permission:cases.view'])->get('/cid', [CIDController::class, 'index'])
+    ->name('cid.index');
+Route::middleware(['auth', 'permission:cases.create'])->post('/cid/cases', [CIDController::class, 'store'])
+    ->name('cid.cases.store');
+Route::middleware(['auth', 'permission:cases.return'])->post('/cid/cases/{case}/return', [CIDController::class, 'returnCase'])
+    ->name('cid.cases.return');
 
-    Route::post('/police-posts', [PolicePostController::class, 'store'])
-        ->name('police-posts.store');
-});
-
-Route::middleware('permission:police_posts.view')->group(function () {
-    Route::get('/police-posts/{policePost}', [PolicePostController::class, 'show'])
-        ->name('police-posts.show');
-});
-// Police Posts Update Management
-Route::middleware('permission:police_posts.update')->group(function () {
-    Route::get('/police-posts/{policePost}/edit', [PolicePostController::class, 'edit'])
-        ->name('police-posts.edit');
-
-    Route::put('/police-posts/{policePost}', [PolicePostController::class, 'update'])
-        ->name('police-posts.update');
-
-    Route::patch('/police-posts/{policePost}/status', [PolicePostController::class, 'toggleStatus'])
-        ->name('police-posts.status');
-});
-
-// Police Posts Deletion
-Route::delete('/police-posts/{policePost}', [PolicePostController::class, 'destroy'])
-    ->middleware('permission:police_posts.delete')
-    ->name('police-posts.destroy');
-
-// Close the main admin route group
+Route::middleware(['auth'])->prefix('piu')->name('piu.')->group(function () {
+    Route::get('/', [PIUController::class, 'headquarters'])
+        ->middleware('permission:piu.view')
+        ->name('headquarters');
+    Route::post('/duty-exchange', [PIUController::class, 'exchangeDuty'])
+        ->middleware('permission:piu.manage')
+        ->name('duty-exchange');
+    Route::get('/admin-dashboard', [PIUController::class, 'adminDashboard'])
+        ->middleware('permission:piu.dashboard.view')
+        ->name('admin-dashboard');
+    Route::get('/clerk-office', [PIUController::class, 'clerkOffice'])
+        ->middleware('permission:piu.clerk.view')
+        ->name('clerk-office');
+    Route::get('/acu', [PIUController::class, 'acu'])
+        ->middleware('permission:piu.acu.view')
+        ->name('acu');
+    Route::get('/tsu', [PIUController::class, 'tsu'])
+        ->middleware('permission:piu.tsu.view')
+        ->name('tsu');
+    Route::get('/base', [PIUController::class, 'base'])
+        ->middleware('permission:piu.base.view')
+        ->name('base');
 });

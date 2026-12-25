@@ -7,9 +7,10 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -34,15 +35,21 @@ class User extends Authenticatable
         return $this->belongsToMany(Role::class)
             ->withPivot(['assigned_by', 'assigned_at']);
     }
-public function createdDepartments(): HasMany
-{
-    return $this->hasMany(Department::class, 'created_by');
-}
 
-public function updatedDepartments(): HasMany
-{
-    return $this->hasMany(Department::class, 'updated_by');
-}
+    public function createdDepartments(): HasMany
+    {
+        return $this->hasMany(Department::class, 'created_by');
+    }
+
+    public function updatedDepartments(): HasMany
+    {
+        return $this->hasMany(Department::class, 'updated_by');
+    }
+
+    public function personnelProfile(): HasOne
+    {
+        return $this->hasOne(PersonnelProfile::class);
+    }
 
     /**
      * Check whether the user has a particular role.
