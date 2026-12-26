@@ -35,4 +35,9 @@ class PoliceCase extends Model
     {
         return $this->hasMany(Investigation::class, 'case_id');
     }
+
+    public function evidences(): HasMany
+    {
+        return $this->hasMany(Evidence::class, 'case_id');
+    }
 }

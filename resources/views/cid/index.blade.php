@@ -56,7 +56,7 @@
                     <div>
                         <label class="mb-2 block text-sm font-semibold text-slate-700">Case category</label>
                         <select name="category" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm">
-                            @foreach (['Theft', 'Assault', 'Property damage', 'Other / unclassified'] as $category)
+                            @foreach (['Serious Crime', 'Theft', 'Assault', 'Property damage', 'Other / unclassified'] as $category)
                                 <option @selected(old('category', 'Theft') === $category)>{{ $category }}</option>
                             @endforeach
                         </select>

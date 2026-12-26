@@ -100,5 +100,29 @@
                 <h2 class="mt-2 text-lg font-bold text-[#10243A]">AntiCrime Unit (ACU)</h2>
             </a>
         @endif
+
+        @if (auth()->user()->hasPermission('piu.medic_center.view'))
+            <a href="{{ route('piu.medic-center') }}" class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:border-[#C49A45]">
+                <p class="text-sm font-semibold text-[#C49A45]">Support</p>
+                <h2 class="mt-2 text-lg font-bold text-[#10243A]">Medic Center</h2>
+                <p class="mt-2 text-sm text-slate-500">Medical support and personnel care.</p>
+            </a>
+        @endif
+
+        @if (auth()->user()->hasPermission('piu.armory.view'))
+            <a href="{{ route('piu.armory') }}" class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:border-[#C49A45]">
+                <p class="text-sm font-semibold text-[#C49A45]">Support</p>
+                <h2 class="mt-2 text-lg font-bold text-[#10243A]">Armory</h2>
+                <p class="mt-2 text-sm text-slate-500">Arms inventory and custody records.</p>
+            </a>
+        @endif
+
+        @if (auth()->user()->hasPermission('piu.logistic_store.view'))
+            <a href="{{ route('piu.logistic-store') }}" class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:border-[#C49A45]">
+                <p class="text-sm font-semibold text-[#C49A45]">Support</p>
+                <h2 class="mt-2 text-lg font-bold text-[#10243A]">Logistic Store</h2>
+                <p class="mt-2 text-sm text-slate-500">Supplies, equipment and logistics records.</p>
+            </a>
+        @endif
     </div>
 @endsection

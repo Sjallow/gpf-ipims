@@ -75,28 +75,68 @@
 
             @php
                 $navigation = [
-                    ['name' => 'Traffic Management', 'permission' => 'traffic.view', 'icon' => '◈'],
-                    ['name' => 'Evidence Management', 'permission' => 'evidence.view', 'icon' => '◇'],
+                    ['name' => 'Traffic Management', 'permission' => 'traffic.view', 'icon' => '◈', 'route' => 'traffic.index'],
                     ['name' => 'Operations', 'permission' => 'operations.view', 'icon' => '◎'],
                 ];
             @endphp
 
-            @if (auth()->user()->hasPermission('cases.view'))
-                <a href="{{ route('cid.index') }}"
-                   class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition hover:bg-white/10 hover:text-white
-                   {{ request()->routeIs('cid.*') ? 'bg-[#C49A45] font-semibold text-[#10243A]' : 'text-slate-300' }}">
+            <div class="space-y-1">
+                <div class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-semibold text-slate-300">
                     <span class="text-lg">⌕</span>
-                    CID &amp; Investigations
-                </a>
-            @endif
+                    CRIME MANAGEMENT UNIT
+                </div>
+                <div class="ml-7 space-y-1 border-l border-white/10 pl-3">
+                    @if (auth()->user()->hasPermission('cases.view'))
+                        <a href="{{ route('cid.index') }}"
+                           class="block rounded-lg px-3 py-2 text-sm transition hover:bg-white/10 hover:text-white
+                           {{ request()->routeIs('cid.*') ? 'bg-[#C49A45] font-semibold text-[#10243A]' : 'text-slate-300' }}">
+                            CID/INVESTIGATION
+                        </a>
+                        @if (auth()->user()->hasPermission('evidence.view'))
+                            <a href="{{ route('evidence.index') }}"
+                               class="block rounded-lg px-3 py-2 pl-6 text-xs text-slate-300 transition hover:bg-white/10 hover:text-white">
+                                Evidence Management
+                            </a>
+                        @endif
+                    @endif
+                    <a href="{{ route('serious-crime.index') }}"
+                       class="block rounded-lg px-3 py-2 text-sm text-slate-300 transition hover:bg-white/10 hover:text-white">
+                        SERIOUS CRIME UNIT
+                    </a>
+                    <a href="{{ route('criminal-records.index') }}"
+                       class="block rounded-lg px-3 py-2 text-sm text-slate-300 transition hover:bg-white/10 hover:text-white">
+                        CRIMINAL RECORD OFFICE
+                    </a>
+                    <a href="#"
+                       class="block rounded-lg px-3 py-2 text-sm text-slate-300 transition hover:bg-white/10 hover:text-white">
+                        DIGITAL FORENSIC LAB
+                    </a>
+                </div>
+            </div>
 
             @foreach ($navigation as $item)
                 @if (auth()->user()->hasPermission($item['permission']))
-                    <a href="#"
-                       class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-white/10 hover:text-white">
-                        <span class="text-lg">{{ $item['icon'] }}</span>
-                        {{ $item['name'] }}
-                    </a>
+                    @if ($item['name'] === 'Operations')
+                        <a href="{{ route('operations.index') }}"
+                           class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition hover:bg-white/10 hover:text-white
+                           {{ request()->routeIs('operations.*') ? 'bg-[#C49A45] font-semibold text-[#10243A]' : 'text-slate-300' }}">
+                            <span class="text-lg">{{ $item['icon'] }}</span>
+                            {{ $item['name'] }}
+                        </a>
+                    @elseif ($item['name'] === 'Traffic Management')
+                        <a href="{{ route('traffic.index') }}"
+                           class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition hover:bg-white/10 hover:text-white
+                           {{ request()->routeIs('traffic.*') ? 'bg-[#C49A45] font-semibold text-[#10243A]' : 'text-slate-300' }}">
+                            <span class="text-lg">{{ $item['icon'] }}</span>
+                            {{ $item['name'] }}
+                        </a>
+                    @else
+                        <a href="#"
+                           class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-white/10 hover:text-white">
+                            <span class="text-lg">{{ $item['icon'] }}</span>
+                            {{ $item['name'] }}
+                        </a>
+                    @endif
                 @endif
             @endforeach
 
@@ -142,6 +182,27 @@
                                class="block rounded-lg px-3 py-2 text-sm transition hover:bg-white/10 hover:text-white
                                {{ request()->routeIs('piu.base') ? 'bg-[#C49A45] font-semibold text-[#10243A]' : 'text-slate-300' }}">
                                 PIU Base
+                            </a>
+                        @endif
+                        @if (auth()->user()->hasPermission('piu.medic_center.view'))
+                            <a href="{{ route('piu.medic-center') }}"
+                               class="block rounded-lg px-3 py-2 text-sm transition hover:bg-white/10 hover:text-white
+                               {{ request()->routeIs('piu.medic-center') ? 'bg-[#C49A45] font-semibold text-[#10243A]' : 'text-slate-300' }}">
+                                Medic Center
+                            </a>
+                        @endif
+                        @if (auth()->user()->hasPermission('piu.armory.view'))
+                            <a href="{{ route('piu.armory') }}"
+                               class="block rounded-lg px-3 py-2 text-sm transition hover:bg-white/10 hover:text-white
+                               {{ request()->routeIs('piu.armory') ? 'bg-[#C49A45] font-semibold text-[#10243A]' : 'text-slate-300' }}">
+                                Armory
+                            </a>
+                        @endif
+                        @if (auth()->user()->hasPermission('piu.logistic_store.view'))
+                            <a href="{{ route('piu.logistic-store') }}"
+                               class="block rounded-lg px-3 py-2 text-sm transition hover:bg-white/10 hover:text-white
+                               {{ request()->routeIs('piu.logistic-store') ? 'bg-[#C49A45] font-semibold text-[#10243A]' : 'text-slate-300' }}">
+                                Logistic Store
                             </a>
                         @endif
                     </div>
@@ -246,24 +307,24 @@
     <div class="min-h-screen min-w-0 lg:pl-72">
 
         <!-- Header -->
-        <header class="sticky top-0 z-30 flex min-h-20 flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 text-white shadow-sm md:px-8">
+        <header class="sticky top-0 z-30 flex min-h-20 items-center justify-between gap-2 border-b border-white/10 px-3 py-3 text-white shadow-sm sm:px-5 md:px-8">
 
-            <div class="flex items-center gap-4">
+            <div class="flex min-w-0 items-center gap-2 sm:gap-4">
                 <button onclick="toggleSidebar()"
-                    class="rounded-lg border border-white/20 p-2 text-xl text-white lg:hidden">
+                    class="shrink-0 rounded-lg border border-white/20 p-2 text-xl leading-none text-white lg:hidden">
                     ☰
                 </button>
 
-                <div>
-                    <h2 class="font-bold text-white">Gambia Police Force</h2>
-                    <p class="text-xs text-slate-300">
+                <div class="min-w-0">
+                    <h2 class="truncate text-sm font-bold text-white sm:text-base">Gambia Police Force</h2>
+                    <p class="hidden text-xs text-slate-300 sm:block">
                         Integrated Police Information Management System
                     </p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-4">
-                <label class="flex items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-2 py-1.5">
+            <div class="flex shrink-0 items-center gap-2 sm:gap-4">
+                <label class="hidden items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-2 py-1.5 sm:flex">
                     <span class="text-xs font-semibold text-slate-200">Theme</span>
                     <select data-theme-selector class="max-w-24 rounded border-0 bg-transparent pr-2 text-xs font-semibold text-white outline-none sm:max-w-none sm:pr-6">
                         <option value="navy">Navy</option>
@@ -279,15 +340,15 @@
                     <p class="text-xs text-slate-300">Authenticated User</p>
                 </div>
 
-                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#C49A45] font-bold text-[#10243A]">
+                <div class="hidden h-10 w-10 items-center justify-center rounded-full bg-[#C49A45] font-bold text-[#10243A] sm:flex">
                     {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                 </div>
 
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit"
-                        class="rounded-lg border border-white/20 px-3 py-2 text-sm font-medium text-white hover:bg-white/10">
-                        Logout
+                        class="rounded-lg border border-white/20 px-2 py-2 text-xs font-medium text-white hover:bg-white/10 sm:px-3 sm:text-sm">
+                        <span class="hidden sm:inline">Logout</span><span class="sm:hidden">Exit</span>
                     </button>
                 </form>
 
@@ -295,7 +356,7 @@
         </header>
 
         <!-- Page content -->
-        <main class="min-w-0 overflow-x-hidden p-5 md:p-8">
+        <main class="min-w-0 overflow-x-hidden p-4 sm:p-6 lg:p-8">
 
             <div class="mb-7">
                 <p class="text-sm text-slate-500">
@@ -315,9 +376,9 @@
 
         </main>
 
-        <footer class="border-t border-slate-200 bg-white px-8 py-5 text-center text-xs text-slate-500">
+        <footer class="border-t border-slate-200 bg-white px-4 py-5 text-center text-xs text-slate-500 sm:px-8">
             &copy; {{ date('Y') }} Gambia Police Force. All rights reserved.
-            <span class="mx-2">|</span> GPF-IPIMS
+            <span class="hidden sm:inline"><span class="mx-2">|</span> GPF-IPIMS</span>
         </footer>
 
     </div>
@@ -331,6 +392,15 @@
         sidebar.classList.toggle('-translate-x-full');
         overlay.classList.toggle('hidden');
     }
+
+    document.querySelectorAll('#sidebar a').forEach((link) => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth < 1024) {
+                document.getElementById('sidebar').classList.add('-translate-x-full');
+                document.getElementById('sidebar-overlay').classList.add('hidden');
+            }
+        });
+    });
 </script>
 @stack('scripts')
 

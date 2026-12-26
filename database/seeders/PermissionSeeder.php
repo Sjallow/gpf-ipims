@@ -25,11 +25,13 @@ class PermissionSeeder extends Seeder
             ['name' => 'Create Roles', 'slug' => 'roles.create', 'module' => 'roles'],
             ['name' => 'Edit Roles', 'slug' => 'roles.edit', 'module' => 'roles'],
             ['name' => 'Assign Roles', 'slug' => 'roles.assign', 'module' => 'roles'],
+            ['name' => 'Delete Roles', 'slug' => 'roles.delete', 'module' => 'roles'],
 
             // Department Management
             ['name' => 'View Departments', 'slug' => 'departments.view', 'module' => 'departments'],
             ['name' => 'Create Departments', 'slug' => 'departments.create', 'module' => 'departments'],
             ['name' => 'Update Departments', 'slug' => 'departments.update', 'module' => 'departments'],
+            ['name' => 'Delete Departments', 'slug' => 'departments.delete', 'module' => 'departments'],
 
             // Human Resource Management
             ['name' => 'View Personnel', 'slug' => 'hrm.view', 'module' => 'hrm'],
@@ -45,10 +47,12 @@ class PermissionSeeder extends Seeder
             ['name' => 'View Regions', 'slug' => 'regions.view', 'module' => 'regions'],
             ['name' => 'Create Regions', 'slug' => 'regions.create', 'module' => 'regions'],
             ['name' => 'Update Regions', 'slug' => 'regions.update', 'module' => 'regions'],
+            ['name' => 'Delete Regions', 'slug' => 'regions.delete', 'module' => 'regions'],
             // Division Management
             ['name' => 'View Divisions', 'slug' => 'divisions.view', 'module' => 'divisions'],
             ['name' => 'Create Divisions', 'slug' => 'divisions.create', 'module' => 'divisions'],
             ['name' => 'Update Divisions', 'slug' => 'divisions.update', 'module' => 'divisions'],
+            ['name' => 'Delete Divisions', 'slug' => 'divisions.delete', 'module' => 'divisions'],
             // Police Stations
             ['name' => 'View Police Stations', 'slug' => 'stations.view', 'module' => 'stations'],
             ['name' => 'Create Police Stations', 'slug' => 'stations.create', 'module' => 'stations'],
@@ -63,6 +67,7 @@ class PermissionSeeder extends Seeder
             ['name' => 'View Charge Office', 'slug' => 'charge_office.view', 'module' => 'charge_office'],
             ['name' => 'Create Charge Office Records', 'slug' => 'charge_office.create', 'module' => 'charge_office'],
             ['name' => 'Update Charge Office Records', 'slug' => 'charge_office.update', 'module' => 'charge_office'],
+            ['name' => 'Delete Charge Office Records', 'slug' => 'charge_office.delete', 'module' => 'charge_office'],
             // Police Posts
             ['name' => 'View Police Posts', 'slug' => 'police_posts.view', 'module' => 'police_posts'],
             ['name' => 'Create Police Posts', 'slug' => 'police_posts.create', 'module' => 'police_posts'],
@@ -82,10 +87,13 @@ class PermissionSeeder extends Seeder
             ['name' => 'Forward Cases', 'slug' => 'cases.forward', 'module' => 'cid'],
             ['name' => 'Recommend Cases', 'slug' => 'cases.recommend', 'module' => 'cid'],
             ['name' => 'Return Cases for Further Investigation', 'slug' => 'cases.return', 'module' => 'cid'],
+            ['name' => 'Delete Cases', 'slug' => 'cases.delete', 'module' => 'cid'],
             ['name' => 'View Statements', 'slug' => 'statements.view', 'module' => 'cid'],
             ['name' => 'Create Witness Statements', 'slug' => 'statements.witness.create', 'module' => 'cid'],
             ['name' => 'Create Voluntary Statements', 'slug' => 'statements.voluntary.create', 'module' => 'cid'],
             ['name' => 'Create Cautionary Statements', 'slug' => 'statements.cautionary.create', 'module' => 'cid'],
+            ['name' => 'Update Statements', 'slug' => 'statements.update', 'module' => 'cid'],
+            ['name' => 'Delete Statements', 'slug' => 'statements.delete', 'module' => 'cid'],
 
             // Traffic
             ['name' => 'View Traffic Records', 'slug' => 'traffic.view', 'module' => 'traffic'],
@@ -104,6 +112,10 @@ class PermissionSeeder extends Seeder
             ['name' => 'Manage Operations', 'slug' => 'operations.manage', 'module' => 'operations'],
             ['name' => 'Create Operations', 'slug' => 'operations.create', 'module' => 'operations'],
             ['name' => 'Update Operations', 'slug' => 'operations.update', 'module' => 'operations'],
+            ['name' => 'Delete Operations', 'slug' => 'operations.delete', 'module' => 'operations'],
+            ['name' => 'Review Operations Applications', 'slug' => 'operations.review', 'module' => 'operations'],
+            ['name' => 'Approve Operations Applications', 'slug' => 'operations.approve', 'module' => 'operations'],
+            ['name' => 'Process Operations Clerk Applications', 'slug' => 'operations.clerk', 'module' => 'operations'],
 
             // Police Intelligence Unit
             ['name' => 'View PIU', 'slug' => 'piu.view', 'module' => 'piu'],
@@ -112,6 +124,9 @@ class PermissionSeeder extends Seeder
             ['name' => 'View AntiCrime Unit', 'slug' => 'piu.acu.view', 'module' => 'piu'],
             ['name' => 'View Tourism Sector Unit', 'slug' => 'piu.tsu.view', 'module' => 'piu'],
             ['name' => 'View PIU Base', 'slug' => 'piu.base.view', 'module' => 'piu'],
+            ['name' => 'View PIU Medic Center', 'slug' => 'piu.medic_center.view', 'module' => 'piu'],
+            ['name' => 'View PIU Armory', 'slug' => 'piu.armory.view', 'module' => 'piu'],
+            ['name' => 'View PIU Logistic Store', 'slug' => 'piu.logistic_store.view', 'module' => 'piu'],
             ['name' => 'Manage PIU', 'slug' => 'piu.manage', 'module' => 'piu'],
 
             // Reports and Analytics

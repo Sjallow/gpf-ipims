@@ -6,8 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Department;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
 use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class DepartmentController extends Controller
 {
@@ -16,7 +16,8 @@ class DepartmentController extends Controller
      */
     public function index(): View
     {
-        $departments = Department::with(['creator', 'updater'])
+        $departments = Department::with(['creator', 'updater', 'children.creator', 'children.updater'])
+            ->whereNull('parent_id')
             ->latest()
             ->paginate(15);
 
@@ -28,7 +29,9 @@ class DepartmentController extends Controller
      */
     public function create(): View
     {
-        return view('admin.departments.create');
+        $departments = Department::query()->whereNull('parent_id')->orderBy('name')->get();
+
+        return view('admin.departments.create', compact('departments'));
     }
 
     /**
@@ -40,6 +43,7 @@ class DepartmentController extends Controller
             'name' => ['required', 'string', 'max:255', 'unique:departments,name'],
             'code' => ['required', 'string', 'max:30', 'alpha_dash', 'unique:departments,code'],
             'description' => ['nullable', 'string', 'max:2000'],
+            'parent_id' => ['nullable', 'integer', 'exists:departments,id'],
         ]);
 
         $validated['status'] = 'active';
@@ -65,7 +69,13 @@ class DepartmentController extends Controller
      */
     public function edit(Department $department): View
     {
-        return view('admin.departments.edit', compact('department'));
+        $departments = Department::query()
+            ->whereNull('parent_id')
+            ->where('id', '!=', $department->id)
+            ->orderBy('name')
+            ->get();
+
+        return view('admin.departments.edit', compact('department', 'departments'));
     }
 
     /**
@@ -88,6 +98,7 @@ class DepartmentController extends Controller
                 Rule::unique('departments', 'code')->ignore($department->id),
             ],
             'description' => ['nullable', 'string', 'max:2000'],
+            'parent_id' => ['nullable', 'integer', 'exists:departments,id'],
         ]);
 
         $validated['updated_by'] = $request->user()->id;
@@ -112,5 +123,17 @@ class DepartmentController extends Controller
         return redirect()
             ->route('admin.departments.index')
             ->with('success', 'Department status updated successfully.');
+    }
+
+    public function destroy(Department $department): RedirectResponse
+    {
+        abort_unless(auth()->user()?->hasRole('superadmin'), 403);
+
+        $department->children()->update(['parent_id' => null]);
+        $department->delete();
+
+        return redirect()
+            ->route('admin.departments.index')
+            ->with('success', 'Department deleted successfully.');
     }
 }

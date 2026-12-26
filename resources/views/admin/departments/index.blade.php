@@ -66,6 +66,11 @@
                             <p class="mt-1 text-xs text-slate-500">
                                 {{ Str::limit($department->description, 55) }}
                             </p>
+                            @foreach($department->children as $child)
+                                <p class="mt-2 border-l-2 border-slate-300 pl-3 text-sm font-medium text-slate-700">
+                                    <span class="mr-1 text-slate-400">↳</span>{{ $child->name }}
+                                </p>
+                            @endforeach
                         </td>
 
                         <td class="px-6 py-4 font-mono text-slate-600">
@@ -119,6 +124,20 @@
 
             {{ $department->status === 'active' ? 'Deactivate' : 'Activate' }}
 
+        </button>
+    </form>
+@endif
+
+@if(auth()->user()->hasRole('superadmin'))
+    <form method="POST"
+          action="{{ route('admin.departments.destroy', $department) }}"
+          onsubmit="return confirm('Are you sure you want to delete this department?')">
+        @csrf
+        @method('DELETE')
+
+        <button type="submit"
+                class="font-medium text-red-600 hover:underline">
+            Delete
         </button>
     </form>
 @endif

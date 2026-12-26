@@ -56,6 +56,26 @@
 
             <div>
                 <label class="mb-2 block text-sm font-semibold text-slate-700">
+                    Parent Department
+                </label>
+
+                <select name="parent_id"
+                        class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                    <option value="">No parent (top-level department)</option>
+                    @foreach($departments as $department)
+                        <option value="{{ $department->id }}" @selected((string) old('parent_id') === (string) $department->id)>
+                            {{ $department->name }}
+                        </option>
+                    @endforeach
+                </select>
+
+                @error('parent_id')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-semibold text-slate-700">
                     Description
                 </label>
 

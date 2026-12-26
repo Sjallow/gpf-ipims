@@ -9,7 +9,7 @@
 
 <body class="min-h-screen bg-slate-100 flex items-center justify-center p-4">
 
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
+    <div class="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl sm:p-8">
 
         <!-- GPF Branding -->
         <div class="text-center mb-8">
@@ -92,7 +92,7 @@
                 </div>
             </div>
 
-            <div class="flex items-center justify-between text-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
 
                 <label class="flex items-center gap-2 text-slate-600">
                     <input

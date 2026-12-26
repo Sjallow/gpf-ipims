@@ -8,10 +8,16 @@ use App\Http\Controllers\Admin\PolicePostController;
 use App\Http\Controllers\Admin\PoliceStationController;
 use App\Http\Controllers\Admin\RegionController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\ArmoryController;
 use App\Http\Controllers\ChargeOfficeController;
 use App\Http\Controllers\CIDController;
+use App\Http\Controllers\CriminalRecordsController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EvidenceController;
+use App\Http\Controllers\MedicController;
+use App\Http\Controllers\OperationsController;
 use App\Http\Controllers\PIUController;
+use App\Http\Controllers\TrafficController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -142,6 +148,10 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
         ->middleware('permission:departments.update')
         ->name('departments.update');
 
+    Route::delete('/departments/{department}', [DepartmentController::class, 'destroy'])
+        ->middleware('permission:departments.delete')
+        ->name('departments.destroy');
+
     Route::patch('/departments/{department}/status', [DepartmentController::class, 'toggleStatus'])
         ->middleware('permission:departments.update')
         ->name('departments.status');
@@ -251,10 +261,106 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 
 Route::middleware(['auth', 'permission:cases.view'])->get('/cid', [CIDController::class, 'index'])
     ->name('cid.index');
+Route::middleware(['auth', 'permission:cases.view'])->get('/serious-crime', [CIDController::class, 'seriousCrimeIndex'])
+    ->name('serious-crime.index');
 Route::middleware(['auth', 'permission:cases.create'])->post('/cid/cases', [CIDController::class, 'store'])
     ->name('cid.cases.store');
+Route::middleware(['auth', 'permission:cases.create'])->post('/serious-crime/cases', [CIDController::class, 'storeSeriousCrime'])
+    ->name('serious-crime.cases.store');
 Route::middleware(['auth', 'permission:cases.return'])->post('/cid/cases/{case}/return', [CIDController::class, 'returnCase'])
     ->name('cid.cases.return');
+
+Route::get('/criminal-records/certificate/application', [CriminalRecordsController::class, 'publicApply'])
+    ->name('criminal-records.public.apply');
+Route::post('/criminal-records/certificate/application', [CriminalRecordsController::class, 'storePublicApplication'])
+    ->name('criminal-records.public.apply.store');
+
+Route::middleware(['auth'])->prefix('criminal-records')->name('criminal-records.')->group(function () {
+    Route::get('/', [CriminalRecordsController::class, 'index'])->name('index');
+    Route::patch('/applications/{application}/status', [CriminalRecordsController::class, 'updateStatus'])->name('applications.status');
+    Route::post('/applications/{application}/issue', [CriminalRecordsController::class, 'issue'])->name('applications.issue');
+    Route::get('/applications/{application}/certificate', [CriminalRecordsController::class, 'certificate'])->name('certificate');
+    Route::post('/letters', [CriminalRecordsController::class, 'storeLetter'])->name('letters.store');
+    Route::get('/letters/{letter}', [CriminalRecordsController::class, 'letter'])->name('letter');
+});
+
+Route::middleware(['auth', 'permission:evidence.view'])->prefix('evidence')->name('evidence.')->group(function () {
+    Route::get('/', [EvidenceController::class, 'index'])->name('index');
+    Route::get('/create', [EvidenceController::class, 'create'])
+        ->middleware('permission:evidence.create')
+        ->name('create');
+    Route::post('/', [EvidenceController::class, 'store'])
+        ->middleware('permission:evidence.create')
+        ->name('store');
+    Route::delete('/{evidence}', [EvidenceController::class, 'destroy'])
+        ->middleware('permission:evidence.delete')
+        ->name('destroy');
+});
+
+Route::middleware(['auth', 'permission:traffic.view'])->prefix('traffic')->name('traffic.')->group(function () {
+    Route::get('/', [TrafficController::class, 'index'])->name('index');
+
+    Route::post('/laws', [TrafficController::class, 'storeLaw'])
+        ->middleware('permission:traffic.create')
+        ->name('laws.store');
+    Route::put('/laws/{law}', [TrafficController::class, 'updateLaw'])
+        ->middleware('permission:traffic.update')
+        ->name('laws.update');
+    Route::delete('/laws/{law}', [TrafficController::class, 'destroyLaw'])
+        ->middleware('permission:traffic.delete')
+        ->name('laws.destroy');
+
+    Route::post('/fines', [TrafficController::class, 'storeFine'])
+        ->middleware('permission:traffic.create')
+        ->name('fines.store');
+    Route::patch('/fines/{fine}/status', [TrafficController::class, 'updateFineStatus'])
+        ->middleware('permission:traffic.update')
+        ->name('fines.status');
+    Route::delete('/fines/{fine}', [TrafficController::class, 'destroyFine'])
+        ->middleware('permission:traffic.delete')
+        ->name('fines.destroy');
+
+    Route::post('/spot-checks', [TrafficController::class, 'storeSpotCheck'])
+        ->middleware('permission:traffic.create')
+        ->name('spot-checks.store');
+    Route::delete('/spot-checks/{spotCheck}', [TrafficController::class, 'destroySpotCheck'])
+        ->middleware('permission:traffic.delete')
+        ->name('spot-checks.destroy');
+});
+
+Route::get('/operations/event-permit/apply', [OperationsController::class, 'publicApply'])
+    ->name('operations.public.apply');
+Route::post('/operations/event-permit/apply', [OperationsController::class, 'storePublicRequest'])
+    ->name('operations.public.apply.store');
+
+Route::middleware(['auth', 'permission:operations.view'])->prefix('operations')->name('operations.')->group(function () {
+    Route::get('/', [OperationsController::class, 'index'])->name('index');
+    Route::get('/event-permits/{eventPermit}', [OperationsController::class, 'show'])->name('event-permits.show');
+});
+
+Route::middleware(['auth', 'permission:operations.review'])->prefix('operations')->name('operations.')->group(function () {
+    Route::post('/event-permits/{eventPermit}/commissioner-review', [OperationsController::class, 'commissionerReview'])
+        ->name('event-permits.commissioner-review');
+    Route::post('/event-permits/{eventPermit}/forward-to-aig', [OperationsController::class, 'forwardToAig'])
+        ->name('event-permits.forward-to-aig');
+    Route::post('/event-permits/{eventPermit}/send-to-clerk', [OperationsController::class, 'sendToClerk'])
+        ->name('event-permits.send-to-clerk');
+});
+
+Route::middleware(['auth', 'permission:operations.approve'])->prefix('operations')->name('operations.')->group(function () {
+    Route::post('/event-permits/{eventPermit}/aig-approve', [OperationsController::class, 'aigApprove'])
+        ->name('event-permits.aig-approve');
+});
+
+Route::middleware(['auth', 'permission:operations.clerk'])->prefix('operations')->name('operations.')->group(function () {
+    Route::post('/event-permits/{eventPermit}/clerk-issue-permit', [OperationsController::class, 'clerkIssuePermit'])
+        ->name('event-permits.clerk-issue-permit');
+});
+
+Route::middleware(['auth', 'permission:operations.manage'])->prefix('operations')->name('operations.')->group(function () {
+    Route::post('/event-permits/{eventPermit}/reject', [OperationsController::class, 'reject'])
+        ->name('event-permits.reject');
+});
 
 Route::middleware(['auth'])->prefix('piu')->name('piu.')->group(function () {
     Route::get('/', [PIUController::class, 'headquarters'])
@@ -278,4 +384,34 @@ Route::middleware(['auth'])->prefix('piu')->name('piu.')->group(function () {
     Route::get('/base', [PIUController::class, 'base'])
         ->middleware('permission:piu.base.view')
         ->name('base');
+    Route::get('/medic-center', [PIUController::class, 'medicCenter'])
+        ->middleware('permission:piu.medic_center.view')
+        ->name('medic-center');
+    Route::get('/medic', [MedicController::class, 'index'])
+        ->middleware('permission:piu.medic_center.view')
+        ->name('medic.index');
+    Route::post('/medic/patients', [MedicController::class, 'storePatient'])
+        ->middleware('permission:piu.medic_center.view')
+        ->name('medic.patients.store');
+    Route::get('/medic/patients/{patient}', [MedicController::class, 'show'])
+        ->middleware('permission:piu.medic_center.view')
+        ->name('medic.patients.show');
+    Route::post('/medic/patients/{patient}/visits', [MedicController::class, 'storeVisit'])
+        ->middleware('permission:piu.medic_center.view')
+        ->name('medic.visits.store');
+    Route::get('/armory', [PIUController::class, 'armory'])
+        ->middleware('permission:piu.armory.view')
+        ->name('armory');
+    Route::get('/armory/manage', [ArmoryController::class, 'index'])
+        ->middleware('permission:piu.armory.view')
+        ->name('armory.manage');
+    Route::post('/armory/items', [ArmoryController::class, 'storeItem'])
+        ->middleware('permission:piu.armory.view')
+        ->name('armory.items.store');
+    Route::post('/armory/items/{item}/transactions', [ArmoryController::class, 'storeTransaction'])
+        ->middleware('permission:piu.armory.view')
+        ->name('armory.transactions.store');
+    Route::get('/logistic-store', [PIUController::class, 'logisticStore'])
+        ->middleware('permission:piu.logistic_store.view')
+        ->name('logistic-store');
 });

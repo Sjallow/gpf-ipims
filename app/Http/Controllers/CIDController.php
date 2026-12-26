@@ -22,6 +22,53 @@ class CIDController extends Controller
         return view('cid.index', compact('cases', 'regions'));
     }
 
+    public function seriousCrimeIndex(): View
+    {
+        $cases = PoliceCase::with(['investigations' => fn ($query) => $query->latest()])
+            ->where('category', 'Serious Crime')
+            ->latest()
+            ->get();
+        $regions = Region::where('status', 'active')->orderBy('name')->get();
+
+        return view('serious-crime.index', compact('cases', 'regions'));
+    }
+
+    public function storeSeriousCrime(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'investigating_officer' => ['required', 'string', 'max:255'],
+            'summary' => ['required', 'string', 'max:5000'],
+            'region_id' => ['required', 'integer', 'exists:regions,id'],
+        ]);
+
+        DB::transaction(function () use ($validated, $request) {
+            $year = now()->year;
+            $sequence = (int) PoliceCase::whereYear('created_at', $year)->count() + 1;
+            $caseNumber = sprintf('GPF/SRK/%d/%05d', $year, $sequence);
+
+            $policeCase = PoliceCase::create([
+                ...$validated,
+                'category' => 'Serious Crime',
+                'case_number' => $caseNumber,
+                'status' => 'pending',
+                'registered_by' => $request->user()->id,
+            ]);
+
+            Investigation::create([
+                'case_id' => $policeCase->id,
+                'status' => 'pending',
+                'officer' => $validated['investigating_officer'],
+                'summary' => $validated['summary'],
+                'assigned_by' => $request->user()->id,
+            ]);
+        });
+
+        return redirect()
+            ->route('serious-crime.index')
+            ->with('success', 'Serious crime registered successfully.');
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([

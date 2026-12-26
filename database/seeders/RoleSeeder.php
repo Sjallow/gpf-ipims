@@ -96,6 +96,16 @@ class RoleSeeder extends Seeder
                 'description' => 'Maintains assigned operational records.',
             ],
             [
+                'name' => 'AIG Operations',
+                'slug' => 'aig_operations',
+                'description' => 'Approves event applications referred by the Commissioner of Operations.',
+            ],
+            [
+                'name' => 'Operations Officer Clerk',
+                'slug' => 'operations_officer_clerk',
+                'description' => 'Processes approved event applications and issues permits.',
+            ],
+            [
                 'name' => 'PIU Commander',
                 'slug' => 'piu_commander',
                 'description' => 'Commands the Police Intervention Unit headquarters and units.',
