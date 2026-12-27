@@ -29,23 +29,10 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('gpf_letters', function (Blueprint $table) {
-            $table->id();
-            $table->string('reference_number')->unique();
-            $table->string('recipient');
-            $table->string('subject');
-            $table->date('letter_date');
-            $table->text('body');
-            $table->string('prepared_by')->nullable();
-            $table->string('signed_by')->nullable();
-            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
-            $table->timestamps();
-        });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('gpf_letters');
         Schema::dropIfExists('character_certificate_applications');
     }
 };

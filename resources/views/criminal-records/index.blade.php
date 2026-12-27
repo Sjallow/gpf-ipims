@@ -3,11 +3,18 @@
 @section('title', 'Criminal Records Office')
 @section('breadcrumb', 'Crime Management / Criminal Records Office')
 @section('page-title', 'Criminal Records Office')
-@section('page-description', 'Process Certificate of Character applications and prepare GPF letters.')
+@section('page-description', 'Process Certificate of Character applications.')
 
 @section('content')
 <div class="space-y-8">
     @if(session('success'))<div class="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-700">{{ session('success') }}</div>@endif
+
+    <div class="flex justify-end">
+        <a href="{{ route('criminal-records.public.apply') }}" target="_blank"
+           class="rounded-lg bg-[#10243A] px-5 py-3 text-sm font-semibold text-white">
+            Open Public Application Form
+        </a>
+    </div>
 
     <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
         <div class="border-b p-5"><h2 class="font-bold">Certificate Applications</h2></div>
@@ -48,18 +55,5 @@
         <div class="p-4">{{ $applications->links() }}</div>
     </div>
 
-    <details class="rounded-xl border border-slate-200 bg-white">
-        <summary class="cursor-pointer px-6 py-4 font-semibold">Create GPF Letter</summary>
-        <form method="POST" action="{{ route('criminal-records.letters.store') }}" class="grid gap-4 border-t p-6 md:grid-cols-2">
-            @csrf
-            <div><label class="mb-1 block text-sm font-semibold">Recipient *</label><input name="recipient" required class="w-full rounded border px-3 py-2"></div>
-            <div><label class="mb-1 block text-sm font-semibold">Letter Date *</label><input type="date" name="letter_date" value="{{ now()->toDateString() }}" required class="w-full rounded border px-3 py-2"></div>
-            <div class="md:col-span-2"><label class="mb-1 block text-sm font-semibold">Subject *</label><input name="subject" required class="w-full rounded border px-3 py-2"></div>
-            <div class="md:col-span-2"><label class="mb-1 block text-sm font-semibold">Letter Body *</label><textarea name="body" rows="8" required class="w-full rounded border px-3 py-2"></textarea></div>
-            <div><label class="mb-1 block text-sm font-semibold">Prepared By</label><input name="prepared_by" class="w-full rounded border px-3 py-2"></div>
-            <div><label class="mb-1 block text-sm font-semibold">Signed By</label><input name="signed_by" class="w-full rounded border px-3 py-2"></div>
-            <div class="md:col-span-2 flex justify-end"><button class="rounded bg-[#10243A] px-5 py-3 font-semibold text-white">Create Letter</button></div>
-        </form>
-    </details>
 </div>
 @endsection

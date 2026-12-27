@@ -280,8 +280,6 @@ Route::middleware(['auth'])->prefix('criminal-records')->name('criminal-records.
     Route::patch('/applications/{application}/status', [CriminalRecordsController::class, 'updateStatus'])->name('applications.status');
     Route::post('/applications/{application}/issue', [CriminalRecordsController::class, 'issue'])->name('applications.issue');
     Route::get('/applications/{application}/certificate', [CriminalRecordsController::class, 'certificate'])->name('certificate');
-    Route::post('/letters', [CriminalRecordsController::class, 'storeLetter'])->name('letters.store');
-    Route::get('/letters/{letter}', [CriminalRecordsController::class, 'letter'])->name('letter');
 });
 
 Route::middleware(['auth', 'permission:evidence.view'])->prefix('evidence')->name('evidence.')->group(function () {

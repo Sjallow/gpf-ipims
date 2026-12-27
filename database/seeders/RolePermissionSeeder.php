@@ -235,7 +235,6 @@ class RolePermissionSeeder extends Seeder
             ],
 
             'operations_officer_clerk' => [
-                'dashboard.view',
                 'operations.view',
                 'operations.clerk',
             ],

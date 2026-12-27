@@ -60,7 +60,7 @@
                 Main Menu
             </p>
 
-            @if (auth()->user()->hasPermission('dashboard.view'))
+            @if (auth()->user()->hasPermission('dashboard.view') && ! auth()->user()->hasRole('operations_officer_clerk'))
                 <a href="{{ route('dashboard') }}"
                    class="flex items-center gap-3 rounded-lg px-4 py-3 font-semibold transition
                    {{ request()->routeIs('dashboard') ? 'bg-[#C49A45] text-[#10243A]' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
@@ -80,6 +80,7 @@
                 ];
             @endphp
 
+            @if (auth()->user()->hasPermission('cases.view') || auth()->user()->hasPermission('evidence.view'))
             <div class="space-y-1">
                 <div class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-semibold text-slate-300">
                     <span class="text-lg">⌕</span>
@@ -113,6 +114,7 @@
                     </a>
                 </div>
             </div>
+            @endif
 
             @foreach ($navigation as $item)
                 @if (auth()->user()->hasPermission($item['permission']))
@@ -209,9 +211,27 @@
                 </div>
             @endif
 
-            <p class="mb-2 mt-8 px-3 text-xs font-semibold uppercase tracking-widest text-slate-400">
-                Administration
-            </p>
+            @php
+                $administrationPermissions = [
+                    'regions.view',
+                    'divisions.view',
+                    'departments.view',
+                    'hrm.view',
+                    'stations.view',
+                    'police_posts.view',
+                    'reports.view',
+                    'audit_logs.view',
+                ];
+                $hasAdministrationAccess = auth()->user()->hasRole('superadmin')
+                    || collect($administrationPermissions)->contains(
+                        fn (string $permission) => auth()->user()->hasPermission($permission)
+                    );
+            @endphp
+            @if ($hasAdministrationAccess)
+                <p class="mb-2 mt-8 px-3 text-xs font-semibold uppercase tracking-widest text-slate-400">
+                    Administration
+                </p>
+            @endif
 @if (auth()->user()->hasPermission('regions.view'))
     <a href="{{ route('admin.regions.index') }}"
        class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition hover:bg-white/10 hover:text-white

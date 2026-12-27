@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\CharacterCertificateApplication;
-use App\Models\GpfLetter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -43,9 +42,8 @@ class CriminalRecordsController extends Controller
     public function index(): View
     {
         $applications = CharacterCertificateApplication::latest()->paginate(20);
-        $letters = GpfLetter::latest()->limit(10)->get();
 
-        return view('criminal-records.index', compact('applications', 'letters'));
+        return view('criminal-records.index', compact('applications'));
     }
 
     public function updateStatus(Request $request, CharacterCertificateApplication $application): RedirectResponse
@@ -79,30 +77,5 @@ class CriminalRecordsController extends Controller
     public function certificate(CharacterCertificateApplication $application): View
     {
         return view('criminal-records.certificate', compact('application'));
-    }
-
-    public function storeLetter(Request $request): RedirectResponse
-    {
-        $validated = $request->validate([
-            'recipient' => ['required', 'string', 'max:255'],
-            'subject' => ['required', 'string', 'max:255'],
-            'letter_date' => ['required', 'date'],
-            'body' => ['required', 'string', 'max:10000'],
-            'prepared_by' => ['nullable', 'string', 'max:255'],
-            'signed_by' => ['nullable', 'string', 'max:255'],
-        ]);
-
-        $letter = GpfLetter::create([
-            ...$validated,
-            'reference_number' => 'GPF/'.now()->format('Y').'/'.str_pad((string) (GpfLetter::count() + 1), 5, '0', STR_PAD_LEFT),
-            'created_by' => $request->user()->id,
-        ]);
-
-        return redirect()->route('criminal-records.letter', $letter);
-    }
-
-    public function letter(GpfLetter $letter): View
-    {
-        return view('criminal-records.letter', compact('letter'));
     }
 }

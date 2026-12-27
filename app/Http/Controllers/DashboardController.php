@@ -8,14 +8,19 @@ use App\Models\PolicePost;
 use App\Models\PoliceStation;
 use App\Models\Region;
 use App\Models\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(): View|RedirectResponse
     {
+        if (auth()->user()?->hasRole('operations_officer_clerk')) {
+            return redirect()->route('operations.index');
+        }
+
         $caseTable = $this->firstExistingTable(['cases', 'cid_cases', 'case_records']);
         $investigationTable = $this->firstExistingTable(['investigations', 'case_investigations']);
 
