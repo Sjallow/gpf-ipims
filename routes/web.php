@@ -11,12 +11,15 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ArmoryController;
 use App\Http\Controllers\ChargeOfficeController;
 use App\Http\Controllers\CIDController;
+use App\Http\Controllers\CidSupervisoryReviewController;
 use App\Http\Controllers\CriminalRecordsController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EvidenceController;
 use App\Http\Controllers\MedicController;
+use App\Http\Controllers\OicReviewController;
 use App\Http\Controllers\OperationsController;
 use App\Http\Controllers\PIUController;
+use App\Http\Controllers\StatementController;
 use App\Http\Controllers\TrafficController;
 use Illuminate\Support\Facades\Route;
 
@@ -261,6 +264,8 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 
 Route::middleware(['auth', 'permission:cases.view'])->get('/cid', [CIDController::class, 'index'])
     ->name('cid.index');
+Route::middleware(['auth', 'permission:cases.view'])->get('/cid/cases/{case}', [CIDController::class, 'show'])
+    ->name('cid.cases.show');
 Route::middleware(['auth', 'permission:cases.view'])->get('/serious-crime', [CIDController::class, 'seriousCrimeIndex'])
     ->name('serious-crime.index');
 Route::middleware(['auth', 'permission:cases.create'])->post('/cid/cases', [CIDController::class, 'store'])
@@ -269,6 +274,58 @@ Route::middleware(['auth', 'permission:cases.create'])->post('/serious-crime/cas
     ->name('serious-crime.cases.store');
 Route::middleware(['auth', 'permission:cases.return'])->post('/cid/cases/{case}/return', [CIDController::class, 'returnCase'])
     ->name('cid.cases.return');
+Route::middleware(['auth', 'permission:cases.review'])->post('/cid/cases/{case}/investigation', [CIDController::class, 'updateInvestigation'])
+    ->name('cid.cases.investigation');
+Route::middleware(['auth', 'permission:cases.forward'])->post('/cid/cases/{case}/prosecution', [CIDController::class, 'updateProsecution'])
+    ->name('cid.cases.prosecution');
+Route::middleware(['auth', 'permission:cases.close'])->post('/cid/cases/{case}/conclude', [CIDController::class, 'concludeCase'])
+    ->name('cid.cases.conclude');
+Route::middleware(['auth', 'permission:cases.review'])->post('/cid/cases/{case}/approve', [CIDController::class, 'approveCase'])
+    ->name('cid.cases.approve');
+Route::middleware(['auth', 'permission:evidence.create'])->post('/cid/evidence/{evidence}/custody', [CIDController::class, 'addCustody'])
+    ->name('cid.evidence.custody');
+
+Route::middleware(['auth', 'permission:statements.create'])->post('/cid/cases/{case}/persons', [StatementController::class, 'storePerson'])
+    ->name('cid.cases.persons.store');
+Route::middleware(['auth', 'permission:statements.create'])->post('/cid/cases/{case}/statements', [StatementController::class, 'store'])
+    ->name('cid.cases.statements.store');
+Route::middleware(['auth', 'permission:statements.correct'])->post('/cid/statements/{statement}/related', [StatementController::class, 'storeRelated'])
+    ->name('cid.statements.related.store');
+Route::middleware(['auth', 'permission:statements.submit'])->post('/cid/statements/{statement}/submit', [StatementController::class, 'submit'])
+    ->name('cid.statements.submit');
+Route::middleware(['auth', 'permission:statements.download'])->get('/cid/statements/{statement}/download', [StatementController::class, 'download'])
+    ->name('cid.statements.download');
+Route::middleware(['auth', 'permission:cases.submit_oic'])->post('/cid/cases/{case}/submit-oic', [OicReviewController::class, 'submit'])
+    ->name('cid.cases.submit-oic');
+Route::middleware(['auth', 'permission:cases.submit_oic'])->post('/cid/cases/{case}/prepare-report', [OicReviewController::class, 'prepareReport'])
+    ->name('cid.cases.prepare-report');
+Route::middleware(['auth', 'permission:cases.case_file_requirements'])->post('/cid/cases/{case}/case-file/requirement', [OicReviewController::class, 'updateRequirement'])
+    ->name('cid.cases.case-file.requirement');
+Route::middleware(['auth', 'permission:cases.submit_oic'])->get('/cid/cases/{case}/case-file.pdf', [OicReviewController::class, 'pdf'])
+    ->name('cid.cases.case-file.pdf');
+Route::middleware(['auth'])->get('/cid/submissions/{submission}/case-file.pdf', [OicReviewController::class, 'submissionPdf'])
+    ->name('cid.submissions.case-file.pdf');
+Route::middleware(['auth', 'permission:cases.oic_decide'])->post('/cid/cases/{case}/oic-decision', [OicReviewController::class, 'decide'])
+    ->name('cid.cases.oic-decision');
+Route::middleware(['auth', 'permission:cases.oic_review'])->get('/cid/oic-review', [OicReviewController::class, 'dashboard'])
+    ->name('cid.oic-review');
+Route::middleware(['auth', 'permission:cid.supervisory.view'])->get('/cid/supervisory-review', [CidSupervisoryReviewController::class, 'dashboard'])
+    ->name('cid.supervisory-review.dashboard');
+Route::middleware(['auth', 'permission:cid.supervisory.view'])->get('/cid/supervisory-review/{case}', [CidSupervisoryReviewController::class, 'show'])
+    ->whereNumber('case')
+    ->name('cid.supervisory-review.show');
+Route::middleware(['auth', 'permission:cid.supervisory.review'])->post('/cid/supervisory-review/{case}/start', [CidSupervisoryReviewController::class, 'start'])
+    ->name('cid.supervisory-review.start');
+Route::middleware(['auth', 'permission:cid.supervisory.review'])->post('/cid/supervisory-review/{case}/submit', [CidSupervisoryReviewController::class, 'submit'])
+    ->name('cid.supervisory-review.submit');
+Route::middleware(['auth', 'permission:cid.supervisory.review'])->post('/cid/supervisory-review/{case}/decision', [CidSupervisoryReviewController::class, 'decide'])
+    ->name('cid.supervisory-review.decision');
+Route::middleware(['auth', 'permission:cid.supervisory.assign'])->post('/cid/supervisory-review/{case}/assign', [CidSupervisoryReviewController::class, 'assign'])
+    ->name('cid.supervisory-review.assign');
+Route::middleware(['auth', 'permission:cid.supervisory.assign'])->get('/cid/supervisory-review/assignments', [CidSupervisoryReviewController::class, 'assignmentManagement'])
+    ->name('cid.supervisory-review.assignment');
+Route::middleware(['auth', 'permission:cid.supervisory.assign'])->post('/cid/supervisory-review/assignments', [CidSupervisoryReviewController::class, 'storeAssignment'])
+    ->name('cid.supervisory-review.assignment.store');
 
 Route::get('/criminal-records/certificate/application', [CriminalRecordsController::class, 'publicApply'])
     ->name('criminal-records.public.apply');
@@ -280,6 +337,7 @@ Route::middleware(['auth'])->prefix('criminal-records')->name('criminal-records.
     Route::patch('/applications/{application}/status', [CriminalRecordsController::class, 'updateStatus'])->name('applications.status');
     Route::post('/applications/{application}/issue', [CriminalRecordsController::class, 'issue'])->name('applications.issue');
     Route::get('/applications/{application}/certificate', [CriminalRecordsController::class, 'certificate'])->name('certificate');
+    Route::get('/applications/{application}/certificate/download', [CriminalRecordsController::class, 'downloadCertificate'])->name('certificate.download');
 });
 
 Route::middleware(['auth', 'permission:evidence.view'])->prefix('evidence')->name('evidence.')->group(function () {

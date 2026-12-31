@@ -52,7 +52,7 @@
             <div class="flex items-center justify-between gap-4">
                 <div>
                     <h3 class="text-lg font-bold text-[#10243A]">Institutional Overview</h3>
-                    <p class="mt-1 text-sm text-slate-500">Operational and departmental activity summary.</p>
+                    <p class="mt-1 text-sm text-slate-500">Operational and institutional summary.</p>
                 </div>
                 <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">Live workspace</span>
             </div>
@@ -63,22 +63,6 @@
                         <p class="mt-2 text-2xl font-bold text-[#10243A]">{{ number_format($total) }}</p>
                     </div>
                 @endforeach
-            </div>
-
-            <div class="mt-5 border-t border-slate-200 pt-5">
-                <h4 class="text-sm font-bold text-[#10243A]">Departmental activity</h4>
-                @if (count($departmentActivity) > 0)
-                    <div class="mt-3 grid gap-2 sm:grid-cols-2">
-                        @foreach ($departmentActivity as $activity)
-                            <div class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-3 text-sm">
-                                <span class="truncate text-slate-600">{{ $activity['label'] }}</span>
-                                <span class="ml-3 font-bold text-[#10243A]">{{ number_format($activity['total']) }}</span>
-                            </div>
-                        @endforeach
-                    </div>
-                @else
-                    <p class="mt-3 rounded-lg bg-slate-50 px-3 py-3 text-sm text-slate-500">No departmental activity has been recorded.</p>
-                @endif
             </div>
         </section>
 

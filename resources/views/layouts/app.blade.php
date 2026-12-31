@@ -6,6 +6,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title', 'Dashboard') | GPF-IPIMS</title>
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=5">
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}?v=5" sizes="48x48">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=5" sizes="180x180">
 
     <script>
         (() => {

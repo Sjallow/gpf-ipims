@@ -7,7 +7,18 @@
         @page { size: A4; margin: 12mm; }
         * { box-sizing: border-box; }
         body { margin: 0; background: #fff; color: #111; font-family: Arial, Helvetica, sans-serif; }
-        .print-button { position: fixed; right: 20px; top: 20px; z-index: 10; padding: 10px 16px; }
+        .actions { position: fixed; right: 20px; top: 20px; z-index: 10; display: flex; gap: 8px; }
+        .action-button {
+            padding: 10px 16px;
+            border: 1px solid #10243a;
+            border-radius: 4px;
+            background: #10243a;
+            color: #fff;
+            font: 700 12px Arial, Helvetica, sans-serif;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .action-button.secondary { background: #fff; color: #10243a; }
         .certificate {
             width: 186mm;
             min-height: 273mm;
@@ -33,13 +44,20 @@
         .signatory::before { content: ''; display: block; width: 52mm; border-top: 1px solid #111; margin: 0 auto 2mm; }
         .reference { position: absolute; bottom: 7mm; left: 8mm; font-size: 8pt; }
         @media print {
-            .print-button { display: none; }
-            .certificate { margin: 0; }
+            @page { size: A4; margin: 12mm; }
+            html, body { width: 210mm; }
+            .actions { display: none !important; }
+            .certificate { width: 186mm; min-height: 273mm; margin: 0; }
         }
     </style>
 </head>
 <body>
-<button class="print-button" onclick="window.print()">Print Certificate</button>
+@if(! ($downloadMode ?? false))
+<div class="actions">
+    <button type="button" class="action-button secondary" onclick="window.print()">Print</button>
+    <a class="action-button" href="{{ route('criminal-records.certificate.download', $application) }}">Download</a>
+</div>
+@endif
 <div class="certificate">
     <div class="restricted">RESTRICTED</div>
 

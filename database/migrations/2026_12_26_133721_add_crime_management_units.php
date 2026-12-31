@@ -12,7 +12,15 @@ return new class extends Migration
             ->first();
 
         if ($crimeManagement === null) {
-            throw new RuntimeException('CRIME MANAGEMENT UNIT department not found.');
+            $crimeManagementId = DB::table('departments')->insertGetId([
+                'name' => 'CRIME MANAGEMENT UNIT',
+                'code' => 'CMU',
+                'description' => 'Crime management and investigation coordination.',
+                'status' => 'active',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+            $crimeManagement = (object) ['id' => $crimeManagementId];
         }
 
         $timestamp = now();

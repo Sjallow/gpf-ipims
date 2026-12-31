@@ -51,6 +51,11 @@ class User extends Authenticatable
         return $this->hasOne(PersonnelProfile::class);
     }
 
+    public function supervisoryAssignments(): HasMany
+    {
+        return $this->hasMany(CidSupervisoryAssignment::class);
+    }
+
     /**
      * Check whether the user has a particular role.
      */

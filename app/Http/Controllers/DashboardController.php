@@ -86,7 +86,6 @@ class DashboardController extends Controller
             'Users' => User::count(),
         ];
 
-        $departmentActivity = $this->departmentActivity();
         $crimeByRegion = Region::withCount('cases')
             ->where('status', 'active')
             ->orderByDesc('cases_count')
@@ -106,7 +105,6 @@ class DashboardController extends Controller
             'trafficIncidents' => $trafficIncidents,
             'policeStations' => PoliceStation::count(),
             'institutionalSummary' => $institutionalSummary,
-            'departmentActivity' => $departmentActivity,
             'crimeByRegion' => $crimeByRegion,
         ]);
     }
@@ -159,29 +157,5 @@ class DashboardController extends Controller
             })
             ->where('action', 'created')
             ->count();
-    }
-
-    private function departmentActivity(): array
-    {
-        if (! Schema::hasTable('audit_logs')) {
-            return [];
-        }
-
-        return DB::table('audit_logs')
-            ->selectRaw("COALESCE(module, 'Department') as label")
-            ->selectRaw('COUNT(*) as total')
-            ->where(function ($query) {
-                $query->where('module', 'like', '%department%')
-                    ->orWhere('module', 'like', 'departments');
-            })
-            ->groupBy('module')
-            ->orderByDesc('total')
-            ->limit(6)
-            ->get()
-            ->map(fn ($row) => [
-                'label' => $row->label,
-                'total' => (int) $row->total,
-            ])
-            ->all();
     }
 }

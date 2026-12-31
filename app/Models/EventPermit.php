@@ -10,6 +10,7 @@ class EventPermit extends Model
     protected $fillable = [
         'reference',
         'applicant_name',
+        'applicant_address',
         'organization',
         'telephone',
         'email',
@@ -24,6 +25,7 @@ class EventPermit extends Model
         'public_safety_plan',
         'special_requirements',
         'piu_deployment_requested',
+        'deployment_support_unit',
         'piu_deployment_notes',
         'status',
         'commissioner_notes',

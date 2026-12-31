@@ -51,6 +51,11 @@ class RoleSeeder extends Seeder
                 'description' => 'Authorized criminal investigation activities.',
             ],
             [
+                'name' => 'Officer in Charge',
+                'slug' => 'oic',
+                'description' => 'Reviews completed investigation files and records supervisory decisions.',
+            ],
+            [
                 'name' => 'CID Officer',
                 'slug' => 'cid_officer',
                 'description' => 'Registers CID cases and records statements within assigned cases.',

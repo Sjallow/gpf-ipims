@@ -22,6 +22,7 @@ class OperationsEventPermitTest extends TestCase
     {
         $response = $this->post(route('operations.public.apply.store'), [
             'applicant_name' => 'Aisha Touray',
+            'applicant_address' => 'Kanifing Municipal Council, The Gambia',
             'organization' => 'Community Events',
             'telephone' => '+220 700 0000',
             'email' => 'aisha@example.com',
@@ -35,15 +36,18 @@ class OperationsEventPermitTest extends TestCase
             'event_description' => 'A public community awareness event.',
             'public_safety_plan' => 'Entrances, emergency route and marshals.',
             'piu_deployment_requested' => '1',
+            'deployment_support_unit' => 'PIU',
         ]);
 
         $response->assertRedirect(route('operations.public.apply'));
         $response->assertSessionHas('permit_reference');
         $this->assertDatabaseHas('event_permits', [
             'applicant_name' => 'Aisha Touray',
+            'applicant_address' => 'Kanifing Municipal Council, The Gambia',
             'event_name' => 'Banjul Community Day',
             'status' => 'submitted',
             'piu_deployment_requested' => true,
+            'deployment_support_unit' => 'PIU',
         ]);
         $this->assertSame(1, EventPermit::count());
     }
@@ -56,6 +60,7 @@ class OperationsEventPermitTest extends TestCase
         $response->assertRedirect(route('operations.public.apply'));
         $response->assertSessionHasErrors([
             'applicant_name',
+            'applicant_address',
             'telephone',
             'event_name',
             'event_type',

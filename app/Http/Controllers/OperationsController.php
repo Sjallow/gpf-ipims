@@ -33,6 +33,7 @@ class OperationsController extends Controller
     {
         $validated = $request->validate([
             'applicant_name' => ['required', 'string', 'max:255'],
+            'applicant_address' => ['required', 'string', 'max:2000'],
             'organization' => ['nullable', 'string', 'max:255'],
             'telephone' => ['required', 'string', 'max:50'],
             'email' => ['nullable', 'email', 'max:255'],
@@ -47,11 +48,15 @@ class OperationsController extends Controller
             'public_safety_plan' => ['nullable', 'string', 'max:5000'],
             'special_requirements' => ['nullable', 'string', 'max:5000'],
             'piu_deployment_requested' => ['nullable', 'boolean'],
+            'deployment_support_unit' => ['required_if:piu_deployment_requested,1', 'in:PIU,GD,Traffic'],
             'piu_deployment_notes' => ['nullable', 'string', 'max:3000'],
         ]);
 
         $validated['reference'] = 'GPF-EP-'.now()->format('Y').'-'.str_pad((string) ((EventPermit::max('id') ?? 0) + 1), 5, '0', STR_PAD_LEFT);
         $validated['piu_deployment_requested'] = $request->boolean('piu_deployment_requested');
+        if (! $validated['piu_deployment_requested']) {
+            $validated['deployment_support_unit'] = null;
+        }
         $permit = EventPermit::create($validated);
 
         return redirect()

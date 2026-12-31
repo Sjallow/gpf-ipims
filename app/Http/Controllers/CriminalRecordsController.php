@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CharacterCertificateApplication;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
 
 class CriminalRecordsController extends Controller
@@ -77,5 +78,21 @@ class CriminalRecordsController extends Controller
     public function certificate(CharacterCertificateApplication $application): View
     {
         return view('criminal-records.certificate', compact('application'));
+    }
+
+    public function downloadCertificate(CharacterCertificateApplication $application): Response
+    {
+        $html = view('criminal-records.certificate', [
+            'application' => $application,
+            'downloadMode' => true,
+        ])->render();
+
+        $safeReference = preg_replace('/[^A-Za-z0-9_-]/', '-', $application->reference_number);
+        $filename = 'certificate-'.$safeReference.'.html';
+
+        return response($html, 200, [
+            'Content-Type' => 'text/html; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+        ]);
     }
 }
